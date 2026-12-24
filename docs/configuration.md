@@ -39,9 +39,21 @@ The default `mycroft.conf` of [ovos-config](https://github.com/OpenVoiceOS/ovos-
 }
 ```
 
+The default file also names `ovos-lang-detector-plugin-cld3` as the fallback of the Google detector.
+
 OVOS loads a fallback only when it cannot load the selected plugin. A request that fails does not start a fallback.
 
-The same file names `ovos-lang-detector-plugin-cld3` as the fallback of the Google detector.
+Before version 3.3.4a1 of `ovos-plugin-manager`, a fallback also needs its own block in the `language` section. The default file has a block for the Google detector, but none for the Google translator. With such a version, add this to `mycroft.conf`:
+
+```json
+{
+  "language": {
+    "ovos-google-translate-plugin": {}
+  }
+}
+```
+
+Version 3.3.4a1 is a prerelease. `ovos-core` 2.1.1 accepts only `ovos-plugin-manager` versions below 3.0.0, so it needs this block.
 
 ## Data that goes to Google
 

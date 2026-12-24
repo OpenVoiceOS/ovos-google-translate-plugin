@@ -64,8 +64,13 @@ check("config block", selected == {row[3]: row[0] for row in expected}, f"README
 documented = sorted(r[0] for r in rows(readme, "| Key |"))
 check("config keys", documented == sorted(keys.values()), f"README keys {documented}")
 
+# the fallback block of configuration.md is keyed by the translator entry point
+block = json.loads(re.findall(r"```json\n(.*?)```", config, re.S)[-1])["language"]
+translator = list(project["entry-points"]["opm.lang.translate"])
+check("fallback block", block == {name: {} for name in translator}, f"configuration.md block {block}")
+
 # request
-tx = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "google_tx")
+tx =next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "google_tx")
 assigns = {n.targets[0].id: n.value for n in ast.walk(tx) if isinstance(n, ast.Assign)}
 url = ast.literal_eval(assigns["url"])
 check("url", f"`{url}`" in config, f"configuration.md does not name {url}")
