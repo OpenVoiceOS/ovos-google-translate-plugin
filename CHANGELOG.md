@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a2](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/tree/0.0.5a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/compare/0.0.5a1...0.0.5a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#26](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/pull/26) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/tree/0.0.5a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/compare/0.0.4a3...0.0.5a1)
