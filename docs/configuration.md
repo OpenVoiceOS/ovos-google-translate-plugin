@@ -73,7 +73,7 @@ To detect a language, the plugin sends the text with `sl=auto` and `tl=en`. It k
 ## Limits
 
 - The plugin needs an internet connection.
-- The plugin sets no timeout on the request. A call can block while the network does not answer.
+- The plugin sets no timeout on the request. A call can block while the network does not answer. See [issue #25](https://github.com/OpenVoiceOS/ovos-google-translate-plugin/issues/25).
 - The address is not the address of the Google Cloud Translation API. The plugin has no setting for an API key.
 - The two plugins report no language list. `available_languages` is an empty set.
 
